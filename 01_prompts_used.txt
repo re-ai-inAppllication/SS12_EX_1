@@ -1,0 +1,205 @@
+===================================================================
+FILE: TOÀN BỘ PROMPT ĐÃ SỬ DỤNG - BÀI TẬP 01
+Môn học: AI in Application
+Sinh viên: Huỳnh Lã Tiến Lộc
+Chủ đề: Phân tích yêu cầu nghiệp vụ mở tài khoản ngân hàng trực tuyến (eKYC)
+===================================================================
+
+--------------------------------------------------
+PROMPT 1: Thiết lập vai trò (Role Setup)
+--------------------------------------------------
+Từ bây giờ, bạn hãy đóng vai là một Senior Business Analyst (BA) có 10 năm kinh nghiệm
+chuyên sâu trong lĩnh vực FinTech và Ngân hàng số tại Việt Nam và Đông Nam Á.
+
+Bạn đã từng tham gia thiết kế và phân tích hệ thống cho các dự án eKYC tại nhiều ngân hàng
+lớn như VCB, Techcombank, MBBank. Bạn nắm vững:
+- Quy định pháp lý về eKYC của NHNN Việt Nam (Thông tư 16/2020/TT-NHNN)
+- Tiêu chuẩn bảo mật PCI-DSS, ISO/IEC 27001
+- Các mô hình phân tích yêu cầu: BABOK, Agile User Stories, Use Case Diagram
+
+Hãy xác nhận vai trò của bạn và sẵn sàng nhận nhiệm vụ phân tích dự án.
+
+--------------------------------------------------
+PROMPT 2: Cung cấp bối cảnh dự án
+--------------------------------------------------
+Tuyệt vời! Bây giờ tôi sẽ mô tả dự án cần phân tích:
+
+[BỐI CẢNH DỰ ÁN]
+Ngân hàng số ABC Bank đang triển khai dự án số hóa hoàn toàn quy trình mở thẻ/tài khoản.
+Thay vì ra quầy giao dịch trực tiếp, khách hàng có thể mở tài khoản 100% online thông qua
+quy trình eKYC (Electronic Know Your Customer).
+
+[LUỒNG NGHIỆP VỤ CƠ BẢN]
+Bước 1: Khách hàng tải ứng dụng ABC Bank mobile app
+Bước 2: Đăng ký thông tin cơ bản (họ tên, số điện thoại, email)
+Bước 3: Chụp ảnh 2 mặt CCCD (Căn cước công dân)
+Bước 4: Thực hiện quét khuôn mặt (Liveness Check / Face Matching)
+Bước 5: Hệ thống tự động đối chiếu dữ liệu (với CCCD và cơ sở dữ liệu dân cư)
+Bước 6: Cấp số tài khoản tự động nếu thông tin hợp lệ
+
+[MỤC TIÊU CỐT LÕI]
+"Zero manual operation" – Giảm thiểu tối đa sự can thiệp của giao dịch viên.
+Toàn bộ quy trình phải hoàn thành trong vòng 5 phút.
+
+Bạn đã nắm được bối cảnh dự án chưa? Hãy xác nhận trước khi tôi giao nhiệm vụ phân tích.
+
+--------------------------------------------------
+PROMPT 3: Yêu cầu phân tích Actors và Business Flow
+--------------------------------------------------
+Với bối cảnh dự án eKYC của ABC Bank đã được mô tả, với tư cách là Senior BA,
+hãy thực hiện phân tích chuyên sâu và trả lời theo cấu trúc sau:
+
+**PHẦN A - ACTORS (Các tác nhân tham gia hệ thống)**
+Liệt kê đầy đủ tất cả actors (Primary Actor, Secondary Actor, System Actor).
+Mô tả vai trò, quyền hạn và trách nhiệm của từng actor trong hệ thống eKYC.
+
+**PHẦN B - BUSINESS FLOW (Luồng nghiệp vụ chi tiết)**
+Mô tả chi tiết từng bước trong quy trình eKYC, bao gồm:
+- Main Flow (Luồng chính - Happy Path)
+- Alternative Flow (Luồng thay thế)
+- Exception Flow (Luồng ngoại lệ / xử lý lỗi)
+Sử dụng format đánh số thứ tự rõ ràng (1.0, 1.1, 1.1.1...).
+
+Format output: Markdown có đầu đề rõ ràng, dùng bảng và bullet points.
+
+--------------------------------------------------
+PROMPT 4: Yêu cầu phân tích Functional Requirements
+--------------------------------------------------
+Xuất sắc! Tiếp theo, với vai trò Senior BA, hãy phân tích và tổng hợp:
+
+**PHẦN C - FUNCTIONAL REQUIREMENTS (Yêu cầu chức năng)**
+Phân loại theo từng module/tính năng chính của hệ thống eKYC:
+
+1. Module Đăng ký tài khoản (Registration)
+2. Module Thu thập & Xử lý CCCD (OCR Module)
+3. Module Xác thực khuôn mặt (Biometric/Liveness)
+4. Module Đối chiếu & Xác minh dữ liệu (Data Verification)
+5. Module Cấp số tài khoản (Account Provisioning)
+6. Module Thông báo & Truyền thông (Notification)
+
+Với mỗi module, hãy liệt kê:
+- Mã yêu cầu (FR-XX-YY)
+- Tên yêu cầu
+- Mô tả chi tiết
+- Mức độ ưu tiên (Must Have / Should Have / Nice to Have)
+- Tiêu chí chấp nhận (Acceptance Criteria)
+
+--------------------------------------------------
+PROMPT 5: Yêu cầu phân tích Non-Functional Requirements
+--------------------------------------------------
+Rất tốt! Bây giờ hãy phân tích:
+
+**PHẦN D - NON-FUNCTIONAL REQUIREMENTS (Yêu cầu phi chức năng)**
+Đây là phần quan trọng nhất trong dự án ngân hàng. Hãy phân tích chi tiết theo các nhóm:
+
+1. **Bảo mật (Security)**
+   - Mã hóa dữ liệu truyền tải và lưu trữ
+   - Xác thực và phân quyền
+   - Bảo vệ dữ liệu cá nhân (PDPA compliance)
+   - Anti-fraud và chống giả mạo
+
+2. **Hiệu năng (Performance)**
+   - Thời gian phản hồi API (có số liệu cụ thể, VD: < 200ms)
+   - Thông lượng xử lý (Throughput)
+   - Thời gian xử lý OCR, Face matching
+
+3. **Tính sẵn sàng (Availability & Reliability)**
+   - SLA uptime (VD: 99.9%)
+   - Disaster Recovery
+   - MTTR / MTBF
+
+4. **Khả năng mở rộng (Scalability)**
+5. **Tuân thủ pháp lý (Compliance)**
+
+Với mỗi NFR, phải có chỉ số đo lường cụ thể (measurable metrics), không được dùng mô tả mơ hồ.
+
+--------------------------------------------------
+PROMPT 6: Yêu cầu phân tích Assumptions & Business Rules
+--------------------------------------------------
+Phân tích tiếp:
+
+**PHẦN E - ASSUMPTIONS & BUSINESS RULES**
+
+1. **Assumptions (Giả định nghiệp vụ)**
+   - Các điều kiện được giả định là đúng để hệ thống hoạt động
+   - Liên quan đến: Hạ tầng, Người dùng, Pháp lý, Tích hợp bên thứ 3
+
+2. **Business Rules (Quy tắc nghiệp vụ)**
+   Liệt kê đầy đủ các quy tắc nghiệp vụ cứng (hard rules) của ABC Bank, ví dụ:
+   - Tuổi tối thiểu để mở tài khoản
+   - Điều kiện CCCD phải còn hiệu lực
+   - Số lần retry khi Face matching thất bại
+   - Thời hạn của OTP
+   - Chính sách lưu trữ dữ liệu sinh trắc học
+
+Mã hóa các Business Rule theo format BR-XXX.
+
+--------------------------------------------------
+PROMPT 7: Yêu cầu sinh User Stories
+--------------------------------------------------
+Xuất sắc! Bây giờ hãy chuyển đổi toàn bộ phân tích trên thành Artifacts.
+
+**NHIỆM VỤ: Sinh danh sách User Story**
+
+Dựa trên Functional Requirements đã phân tích ở PHẦN C, hãy viết danh sách
+User Story đầy đủ theo chuẩn Agile:
+
+Format bắt buộc:
+```
+US-[ID]: [Tên ngắn gọn]
+As a [Actor/Vai trò]
+I want to [Hành động/Tính năng muốn sử dụng]
+So that [Lợi ích/Mục đích đạt được]
+
+Acceptance Criteria:
+- Given [Điều kiện ban đầu]
+- When [Hành động xảy ra]
+- Then [Kết quả kỳ vọng]
+
+Priority: [Must/Should/Nice]
+Story Points: [1/2/3/5/8/13]
+```
+
+Yêu cầu: Tối thiểu 15 User Stories, bao gồm cả happy path và edge cases.
+
+--------------------------------------------------
+PROMPT 8: Yêu cầu sinh danh sách Use Cases
+--------------------------------------------------
+Rất tốt! Cuối cùng, hãy sinh:
+
+**NHIỆM VỤ: Sinh danh sách Use Case**
+
+Tạo danh sách Use Case đầy đủ theo chuẩn UML/RUP cho hệ thống eKYC:
+
+Format mỗi Use Case:
+```
+UC-[ID]: [Tên Use Case]
+Actor(s): [Danh sách Actor tham gia]
+Pre-conditions: [Điều kiện tiên quyết]
+Main Success Scenario:
+  1. [Bước 1]
+  2. [Bước 2]
+  ...
+Alternative Flows:
+  - [ALT-1]: [Mô tả luồng thay thế]
+Exception Flows:
+  - [EXC-1]: [Mô tả ngoại lệ]
+Post-conditions: [Điều kiện sau khi thực hiện]
+Related User Stories: [US-ID]
+```
+
+Yêu cầu: Tối thiểu 8 Use Cases bao gồm cả include/extend relationships.
+
+--------------------------------------------------
+PROMPT 9: Yêu cầu tổng hợp và kiểm tra chất lượng
+--------------------------------------------------
+Với tư cách Senior BA có 10 năm kinh nghiệm, hãy thực hiện Quality Review
+cho toàn bộ tài liệu phân tích vừa tạo:
+
+1. Kiểm tra tính đầy đủ (Completeness): Có thiếu actor, flow, hay requirement nào không?
+2. Kiểm tra tính nhất quán (Consistency): Các requirement có mâu thuẫn nhau không?
+3. Kiểm tra tính khả thi (Feasibility): Các NFR có thực tế và đạt được không?
+4. Risk Assessment: Liệt kê top 5 rủi ro kỹ thuật và nghiệp vụ của dự án
+5. Đề xuất thứ tự ưu tiên implementation (Phase 1, 2, 3)
+
+Tổng hợp thành một Executive Summary ngắn gọn (1 trang A4) để trình bày với Ban Giám Đốc.
